@@ -1,0 +1,246 @@
+transaction_id,date,direction,category,amount,counterparty,mode
+TX0001,2026-01-05,in,Retail sales,3373,Daily customers,Cash+UPI
+TX0002,2026-01-06,in,Retail sales,4368,Daily customers,Cash+UPI
+TX0003,2026-01-06,out,Inventory,7242,District wholesaler,Bank
+TX0004,2026-01-07,in,Retail sales,4620,Daily customers,Cash+UPI
+TX0005,2026-01-08,in,Retail sales,3522,Daily customers,Cash+UPI
+TX0006,2026-01-09,in,Retail sales,3150,Daily customers,Cash+UPI
+TX0007,2026-01-09,out,Inventory,6075,District wholesaler,Bank
+TX0008,2026-01-10,in,Retail sales,3176,Daily customers,Cash+UPI
+TX0009,2026-01-10,out,Operating expense,1667,Local expenses,Cash
+TX0010,2026-01-12,in,Retail sales,4844,Daily customers,Cash+UPI
+TX0011,2026-01-13,in,Retail sales,3410,Daily customers,Cash+UPI
+TX0012,2026-01-13,out,Inventory,7750,District wholesaler,Bank
+TX0013,2026-01-14,in,Retail sales,4741,Daily customers,Cash+UPI
+TX0014,2026-01-15,in,Retail sales,4144,Daily customers,Cash+UPI
+TX0015,2026-01-16,in,Retail sales,3994,Daily customers,Cash+UPI
+TX0016,2026-01-16,out,Inventory,7139,District wholesaler,Bank
+TX0017,2026-01-17,in,Retail sales,3030,Daily customers,Cash+UPI
+TX0018,2026-01-17,out,Operating expense,1144,Local expenses,Cash
+TX0019,2026-01-19,in,Retail sales,3209,Daily customers,Cash+UPI
+TX0020,2026-01-20,in,Retail sales,4079,Daily customers,Cash+UPI
+TX0021,2026-01-20,out,Inventory,8159,District wholesaler,Bank
+TX0022,2026-01-21,in,Retail sales,4875,Daily customers,Cash+UPI
+TX0023,2026-01-22,in,Retail sales,4448,Daily customers,Cash+UPI
+TX0024,2026-01-23,in,Retail sales,2737,Daily customers,Cash+UPI
+TX0025,2026-01-23,out,Inventory,6618,District wholesaler,Bank
+TX0026,2026-01-24,in,Retail sales,4635,Daily customers,Cash+UPI
+TX0027,2026-01-24,out,Operating expense,1841,Local expenses,Cash
+TX0028,2026-01-26,in,Retail sales,2804,Daily customers,Cash+UPI
+TX0029,2026-01-27,in,Retail sales,4852,Daily customers,Cash+UPI
+TX0030,2026-01-27,out,Inventory,6368,District wholesaler,Bank
+TX0031,2026-01-28,in,Retail sales,4854,Daily customers,Cash+UPI
+TX0032,2026-01-29,in,Retail sales,2914,Daily customers,Cash+UPI
+TX0033,2026-01-30,in,Retail sales,3037,Daily customers,Cash+UPI
+TX0034,2026-01-30,out,Inventory,6403,District wholesaler,Bank
+TX0035,2026-01-31,in,Retail sales,3386,Daily customers,Cash+UPI
+TX0036,2026-01-31,out,Operating expense,1484,Local expenses,Cash
+TX0037,2026-02-02,in,Retail sales,2800,Daily customers,Cash+UPI
+TX0038,2026-02-03,in,Retail sales,3893,Daily customers,Cash+UPI
+TX0039,2026-02-03,out,Inventory,6455,District wholesaler,Bank
+TX0040,2026-02-04,in,Retail sales,2878,Daily customers,Cash+UPI
+TX0041,2026-02-05,in,Retail sales,4099,Daily customers,Cash+UPI
+TX0042,2026-02-05,out,Loan EMI,12500,Rural finance partner,Bank
+TX0043,2026-02-06,in,Retail sales,4585,Daily customers,Cash+UPI
+TX0044,2026-02-06,out,Inventory,5646,District wholesaler,Bank
+TX0045,2026-02-06,out,Loan EMI,12500,Rural finance partner,Bank
+TX0046,2026-02-07,in,Retail sales,3543,Daily customers,Cash+UPI
+TX0047,2026-02-07,out,Operating expense,1802,Local expenses,Cash
+TX0048,2026-02-09,in,Retail sales,4855,Daily customers,Cash+UPI
+TX0049,2026-02-10,in,Retail sales,3429,Daily customers,Cash+UPI
+TX0050,2026-02-10,out,Inventory,8485,District wholesaler,Bank
+TX0051,2026-02-11,in,Retail sales,3157,Daily customers,Cash+UPI
+TX0052,2026-02-12,in,Retail sales,3480,Daily customers,Cash+UPI
+TX0053,2026-02-13,in,Retail sales,3163,Daily customers,Cash+UPI
+TX0054,2026-02-13,out,Inventory,7101,District wholesaler,Bank
+TX0055,2026-02-14,in,Retail sales,4281,Daily customers,Cash+UPI
+TX0056,2026-02-14,out,Operating expense,1726,Local expenses,Cash
+TX0057,2026-02-16,in,Retail sales,3516,Daily customers,Cash+UPI
+TX0058,2026-02-17,in,Retail sales,4714,Daily customers,Cash+UPI
+TX0059,2026-02-17,out,Inventory,7977,District wholesaler,Bank
+TX0060,2026-02-18,in,Retail sales,2889,Daily customers,Cash+UPI
+TX0061,2026-02-19,in,Retail sales,4465,Daily customers,Cash+UPI
+TX0062,2026-02-20,in,Retail sales,4507,Daily customers,Cash+UPI
+TX0063,2026-02-20,out,Inventory,6881,District wholesaler,Bank
+TX0064,2026-02-21,in,Retail sales,2740,Daily customers,Cash+UPI
+TX0065,2026-02-21,out,Operating expense,1782,Local expenses,Cash
+TX0066,2026-02-23,in,Retail sales,2840,Daily customers,Cash+UPI
+TX0067,2026-02-24,in,Retail sales,2759,Daily customers,Cash+UPI
+TX0068,2026-02-24,out,Inventory,6890,District wholesaler,Bank
+TX0069,2026-02-25,in,Retail sales,2897,Daily customers,Cash+UPI
+TX0070,2026-02-26,in,Retail sales,4348,Daily customers,Cash+UPI
+TX0071,2026-02-27,in,Retail sales,3503,Daily customers,Cash+UPI
+TX0072,2026-02-27,out,Inventory,5891,District wholesaler,Bank
+TX0073,2026-02-28,in,Retail sales,3931,Daily customers,Cash+UPI
+TX0074,2026-02-28,out,Operating expense,1436,Local expenses,Cash
+TX0075,2026-03-02,in,Retail sales,2803,Daily customers,Cash+UPI
+TX0076,2026-03-03,in,Retail sales,4134,Daily customers,Cash+UPI
+TX0077,2026-03-03,out,Inventory,6806,District wholesaler,Bank
+TX0078,2026-03-04,in,Retail sales,3813,Daily customers,Cash+UPI
+TX0079,2026-03-05,in,Retail sales,3029,Daily customers,Cash+UPI
+TX0080,2026-03-05,out,Loan EMI,12500,Rural finance partner,Bank
+TX0081,2026-03-06,in,Retail sales,4171,Daily customers,Cash+UPI
+TX0082,2026-03-06,out,Inventory,5490,District wholesaler,Bank
+TX0083,2026-03-06,out,Loan EMI,12500,Rural finance partner,Bank
+TX0084,2026-03-07,in,Retail sales,4420,Daily customers,Cash+UPI
+TX0085,2026-03-07,out,Operating expense,1769,Local expenses,Cash
+TX0086,2026-03-09,in,Retail sales,2996,Daily customers,Cash+UPI
+TX0087,2026-03-10,in,Retail sales,3308,Daily customers,Cash+UPI
+TX0088,2026-03-10,out,Inventory,6811,District wholesaler,Bank
+TX0089,2026-03-11,in,Retail sales,3707,Daily customers,Cash+UPI
+TX0090,2026-03-12,in,Retail sales,3224,Daily customers,Cash+UPI
+TX0091,2026-03-13,in,Retail sales,4307,Daily customers,Cash+UPI
+TX0092,2026-03-13,out,Inventory,7224,District wholesaler,Bank
+TX0093,2026-03-14,in,Retail sales,2977,Daily customers,Cash+UPI
+TX0094,2026-03-14,out,Operating expense,1706,Local expenses,Cash
+TX0095,2026-03-16,in,Retail sales,4205,Daily customers,Cash+UPI
+TX0096,2026-03-17,in,Retail sales,2354,Daily customers,Cash+UPI
+TX0097,2026-03-17,out,Inventory,5213,District wholesaler,Bank
+TX0098,2026-03-18,in,Retail sales,3901,Daily customers,Cash+UPI
+TX0099,2026-03-19,in,Retail sales,3859,Daily customers,Cash+UPI
+TX0100,2026-03-20,in,Retail sales,4062,Daily customers,Cash+UPI
+TX0101,2026-03-20,out,Inventory,7236,District wholesaler,Bank
+TX0102,2026-03-21,in,Retail sales,3671,Daily customers,Cash+UPI
+TX0103,2026-03-21,out,Operating expense,1238,Local expenses,Cash
+TX0104,2026-03-23,in,Retail sales,4049,Daily customers,Cash+UPI
+TX0105,2026-03-24,in,Retail sales,4296,Daily customers,Cash+UPI
+TX0106,2026-03-24,out,Inventory,8226,District wholesaler,Bank
+TX0107,2026-03-25,in,Retail sales,3912,Daily customers,Cash+UPI
+TX0108,2026-03-26,in,Retail sales,2917,Daily customers,Cash+UPI
+TX0109,2026-03-27,in,Retail sales,3607,Daily customers,Cash+UPI
+TX0110,2026-03-27,out,Inventory,5709,District wholesaler,Bank
+TX0111,2026-03-28,in,Retail sales,3669,Daily customers,Cash+UPI
+TX0112,2026-03-28,out,Operating expense,1567,Local expenses,Cash
+TX0113,2026-03-30,in,Retail sales,2692,Daily customers,Cash+UPI
+TX0114,2026-03-31,in,Retail sales,4368,Daily customers,Cash+UPI
+TX0115,2026-03-31,out,Inventory,7189,District wholesaler,Bank
+TX0116,2026-04-01,in,Retail sales,3142,Daily customers,Cash+UPI
+TX0117,2026-04-02,in,Retail sales,3516,Daily customers,Cash+UPI
+TX0118,2026-04-03,in,Retail sales,2606,Daily customers,Cash+UPI
+TX0119,2026-04-03,out,Inventory,6965,District wholesaler,Bank
+TX0120,2026-04-04,in,Retail sales,4196,Daily customers,Cash+UPI
+TX0121,2026-04-04,out,Operating expense,1487,Local expenses,Cash
+TX0122,2026-04-05,out,Loan EMI,12500,Rural finance partner,Bank
+TX0123,2026-04-06,in,Retail sales,3041,Daily customers,Cash+UPI
+TX0124,2026-04-06,out,Loan EMI,12500,Rural finance partner,Bank
+TX0125,2026-04-07,in,Retail sales,2777,Daily customers,Cash+UPI
+TX0126,2026-04-07,out,Inventory,5877,District wholesaler,Bank
+TX0127,2026-04-08,in,Retail sales,4520,Daily customers,Cash+UPI
+TX0128,2026-04-09,in,Retail sales,4437,Daily customers,Cash+UPI
+TX0129,2026-04-10,in,Retail sales,2988,Daily customers,Cash+UPI
+TX0130,2026-04-10,out,Inventory,7706,District wholesaler,Bank
+TX0131,2026-04-11,in,Retail sales,2896,Daily customers,Cash+UPI
+TX0132,2026-04-11,out,Operating expense,1351,Local expenses,Cash
+TX0133,2026-04-13,in,Retail sales,3842,Daily customers,Cash+UPI
+TX0134,2026-04-14,in,Retail sales,3872,Daily customers,Cash+UPI
+TX0135,2026-04-14,out,Inventory,7269,District wholesaler,Bank
+TX0136,2026-04-15,in,Retail sales,3876,Daily customers,Cash+UPI
+TX0137,2026-04-16,in,Retail sales,4800,Daily customers,Cash+UPI
+TX0138,2026-04-17,in,Retail sales,3134,Daily customers,Cash+UPI
+TX0139,2026-04-17,out,Inventory,6396,District wholesaler,Bank
+TX0140,2026-04-18,in,Retail sales,3871,Daily customers,Cash+UPI
+TX0141,2026-04-18,out,Operating expense,1431,Local expenses,Cash
+TX0142,2026-04-20,in,Retail sales,3648,Daily customers,Cash+UPI
+TX0143,2026-04-21,in,Retail sales,4437,Daily customers,Cash+UPI
+TX0144,2026-04-21,out,Inventory,7513,District wholesaler,Bank
+TX0145,2026-04-22,in,Retail sales,3754,Daily customers,Cash+UPI
+TX0146,2026-04-23,in,Retail sales,3770,Daily customers,Cash+UPI
+TX0147,2026-04-24,in,Retail sales,3486,Daily customers,Cash+UPI
+TX0148,2026-04-24,out,Inventory,7006,District wholesaler,Bank
+TX0149,2026-04-25,in,Retail sales,3150,Daily customers,Cash+UPI
+TX0150,2026-04-25,out,Operating expense,1339,Local expenses,Cash
+TX0151,2026-04-27,in,Retail sales,4550,Daily customers,Cash+UPI
+TX0152,2026-04-28,in,Retail sales,4607,Daily customers,Cash+UPI
+TX0153,2026-04-28,out,Inventory,5868,District wholesaler,Bank
+TX0154,2026-04-29,in,Retail sales,3808,Daily customers,Cash+UPI
+TX0155,2026-04-30,in,Retail sales,3925,Daily customers,Cash+UPI
+TX0156,2026-05-01,in,Retail sales,4237,Daily customers,Cash+UPI
+TX0157,2026-05-01,out,Inventory,6716,District wholesaler,Bank
+TX0158,2026-05-02,in,Retail sales,2839,Daily customers,Cash+UPI
+TX0159,2026-05-02,out,Operating expense,1433,Local expenses,Cash
+TX0160,2026-05-04,in,Retail sales,4083,Daily customers,Cash+UPI
+TX0161,2026-05-05,in,Retail sales,4171,Daily customers,Cash+UPI
+TX0162,2026-05-05,out,Inventory,5325,District wholesaler,Bank
+TX0163,2026-05-05,out,Loan EMI,12500,Rural finance partner,Bank
+TX0164,2026-05-06,in,Retail sales,3387,Daily customers,Cash+UPI
+TX0165,2026-05-06,out,Loan EMI,12500,Rural finance partner,Bank
+TX0166,2026-05-07,in,Retail sales,3796,Daily customers,Cash+UPI
+TX0167,2026-05-08,in,Retail sales,4128,Daily customers,Cash+UPI
+TX0168,2026-05-08,out,Inventory,7114,District wholesaler,Bank
+TX0169,2026-05-09,in,Retail sales,4241,Daily customers,Cash+UPI
+TX0170,2026-05-09,out,Operating expense,1449,Local expenses,Cash
+TX0171,2026-05-11,in,Retail sales,4652,Daily customers,Cash+UPI
+TX0172,2026-05-12,in,Retail sales,3726,Daily customers,Cash+UPI
+TX0173,2026-05-12,out,Inventory,5437,District wholesaler,Bank
+TX0174,2026-05-13,in,Retail sales,4641,Daily customers,Cash+UPI
+TX0175,2026-05-14,in,Retail sales,4788,Daily customers,Cash+UPI
+TX0176,2026-05-15,in,Retail sales,3673,Daily customers,Cash+UPI
+TX0177,2026-05-15,out,Inventory,6833,District wholesaler,Bank
+TX0178,2026-05-16,in,Retail sales,3052,Daily customers,Cash+UPI
+TX0179,2026-05-16,out,Operating expense,1586,Local expenses,Cash
+TX0180,2026-05-18,in,Retail sales,4344,Daily customers,Cash+UPI
+TX0181,2026-05-19,in,Retail sales,4064,Daily customers,Cash+UPI
+TX0182,2026-05-19,out,Inventory,5894,District wholesaler,Bank
+TX0183,2026-05-20,in,Retail sales,2768,Daily customers,Cash+UPI
+TX0184,2026-05-21,in,Retail sales,2628,Daily customers,Cash+UPI
+TX0185,2026-05-22,in,Retail sales,3704,Daily customers,Cash+UPI
+TX0186,2026-05-22,out,Inventory,7318,District wholesaler,Bank
+TX0187,2026-05-23,in,Retail sales,4437,Daily customers,Cash+UPI
+TX0188,2026-05-23,out,Operating expense,1884,Local expenses,Cash
+TX0189,2026-05-25,in,Retail sales,3634,Daily customers,Cash+UPI
+TX0190,2026-05-26,in,Retail sales,4528,Daily customers,Cash+UPI
+TX0191,2026-05-26,out,Inventory,7722,District wholesaler,Bank
+TX0192,2026-05-27,in,Retail sales,3392,Daily customers,Cash+UPI
+TX0193,2026-05-28,in,Retail sales,2478,Daily customers,Cash+UPI
+TX0194,2026-05-29,in,Retail sales,3732,Daily customers,Cash+UPI
+TX0195,2026-05-29,out,Inventory,8254,District wholesaler,Bank
+TX0196,2026-05-30,in,Retail sales,3260,Daily customers,Cash+UPI
+TX0197,2026-05-30,out,Operating expense,1149,Local expenses,Cash
+TX0198,2026-06-01,in,Retail sales,4317,Daily customers,Cash+UPI
+TX0199,2026-06-02,in,Retail sales,2695,Daily customers,Cash+UPI
+TX0200,2026-06-02,out,Inventory,6926,District wholesaler,Bank
+TX0201,2026-06-03,in,Retail sales,3872,Daily customers,Cash+UPI
+TX0202,2026-06-04,in,Retail sales,2485,Daily customers,Cash+UPI
+TX0203,2026-06-05,in,Retail sales,2513,Daily customers,Cash+UPI
+TX0204,2026-06-05,out,Inventory,6526,District wholesaler,Bank
+TX0205,2026-06-05,out,Loan EMI,12500,Rural finance partner,Bank
+TX0206,2026-06-06,in,Retail sales,4285,Daily customers,Cash+UPI
+TX0207,2026-06-06,out,Operating expense,1818,Local expenses,Cash
+TX0208,2026-06-06,out,Loan EMI,12500,Rural finance partner,Bank
+TX0209,2026-06-08,in,Retail sales,2884,Daily customers,Cash+UPI
+TX0210,2026-06-09,in,Retail sales,3242,Daily customers,Cash+UPI
+TX0211,2026-06-09,out,Inventory,5486,District wholesaler,Bank
+TX0212,2026-06-10,in,Retail sales,3301,Daily customers,Cash+UPI
+TX0213,2026-06-11,in,Retail sales,2970,Daily customers,Cash+UPI
+TX0214,2026-06-12,in,Retail sales,3648,Daily customers,Cash+UPI
+TX0215,2026-06-12,out,Inventory,7855,District wholesaler,Bank
+TX0216,2026-06-13,in,Retail sales,3230,Daily customers,Cash+UPI
+TX0217,2026-06-13,out,Operating expense,1140,Local expenses,Cash
+TX0218,2026-06-15,in,Retail sales,3357,Daily customers,Cash+UPI
+TX0219,2026-06-16,in,Retail sales,2703,Daily customers,Cash+UPI
+TX0220,2026-06-16,out,Inventory,6198,District wholesaler,Bank
+TX0221,2026-06-17,in,Retail sales,2895,Daily customers,Cash+UPI
+TX0222,2026-06-18,in,Retail sales,3049,Daily customers,Cash+UPI
+TX0223,2026-06-19,in,Retail sales,3129,Daily customers,Cash+UPI
+TX0224,2026-06-19,out,Inventory,7130,District wholesaler,Bank
+TX0225,2026-06-20,in,Retail sales,2575,Daily customers,Cash+UPI
+TX0226,2026-06-20,out,Operating expense,1790,Local expenses,Cash
+TX0227,2026-06-22,in,Retail sales,2576,Daily customers,Cash+UPI
+TX0228,2026-06-23,in,Retail sales,2504,Daily customers,Cash+UPI
+TX0229,2026-06-23,out,Inventory,6902,District wholesaler,Bank
+TX0230,2026-06-24,in,Retail sales,3627,Daily customers,Cash+UPI
+TX0231,2026-06-25,in,Retail sales,2794,Daily customers,Cash+UPI
+TX0232,2026-06-26,in,Retail sales,3343,Daily customers,Cash+UPI
+TX0233,2026-06-26,out,Inventory,8305,District wholesaler,Bank
+TX0234,2026-06-27,in,Retail sales,3346,Daily customers,Cash+UPI
+TX0235,2026-06-27,out,Operating expense,1516,Local expenses,Cash
+TX0236,2026-06-29,in,Retail sales,2518,Daily customers,Cash+UPI
+TX0237,2026-06-30,in,Retail sales,2954,Daily customers,Cash+UPI
+TX0238,2026-06-30,out,Inventory,8469,District wholesaler,Bank
+TX0239,2026-07-01,in,Retail sales,3105,Daily customers,Cash+UPI
+TX0240,2026-07-02,in,Retail sales,3737,Daily customers,Cash+UPI
+TX0241,2026-07-03,in,Retail sales,2136,Daily customers,Cash+UPI
+TX0242,2026-07-03,out,Inventory,8272,District wholesaler,Bank
+TX0243,2026-07-04,in,Retail sales,3545,Daily customers,Cash+UPI
+TX0244,2026-07-04,out,Operating expense,1816,Local expenses,Cash
+TX0245,2026-07-05,out,Loan EMI,12500,Rural finance partner,Bank
