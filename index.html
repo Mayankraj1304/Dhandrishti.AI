@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0b4b3f" />
-    <meta name="description" content="DhanDrishti AI rural micro-enterprise cash-flow prototype" />
+    <meta name="description" content="DhanDrishti AI production MVP for rural micro-enterprise cash-flow guidance" />
     <title>DhanDrishti AI</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -12,98 +12,96 @@
     <div class="app-shell">
       <aside class="sidebar">
         <a class="brand" href="#overview" aria-label="DhanDrishti home">
-          <span class="brand-mark">ध</span>
+          <span class="brand-mark">Dh</span>
           <span><strong>DhanDrishti</strong><small>Cash-flow copilot</small></span>
         </a>
         <nav aria-label="Primary navigation">
-          <button class="nav-item active" data-view="overview"><span>⌂</span> Overview</button>
-          <button class="nav-item" data-view="ledger"><span>▤</span> Cash ledger</button>
-          <button class="nav-item" data-view="forecast"><span>⌁</span> Forecast</button>
-          <button class="nav-item" data-view="risks"><span>!</span> Risk flags <b id="navRiskCount">3</b></button>
-          <button class="nav-item" data-view="scenario"><span>↗</span> Scenario lab</button>
-          <button class="nav-item" data-view="partner"><span>◉</span> Partner view</button>
+          <button class="nav-item active" data-view="overview"><span>O</span> Overview</button>
+          <button class="nav-item" data-view="ledger"><span>L</span> Cash ledger</button>
+          <button class="nav-item" data-view="forecast"><span>F</span> Forecast</button>
+          <button class="nav-item" data-view="risks"><span>!</span> Risk flags <b id="navRiskCount">0</b></button>
+          <button class="nav-item" data-view="scenario"><span>S</span> Scenario lab</button>
+          <button class="nav-item" data-view="partner"><span>P</span> Partner view</button>
         </nav>
         <div class="trust-card">
-          <span class="trust-icon">✓</span>
-          <div><strong>Consent active</strong><small>Purpose: cash-flow guidance</small></div>
+          <span class="trust-icon">OK</span>
+          <div><strong id="consentState">Consent active</strong><small id="consentPurpose">Purpose: cash-flow guidance</small></div>
           <button id="consentDetails">Details</button>
+          <button id="consentToggle">Revoke</button>
         </div>
-        <div class="sidebar-foot">
-          <span>Synthetic demo</span>
-          <span>v0.1</span>
-        </div>
+        <div class="sidebar-foot"><span>Production MVP</span><span>v0.2</span></div>
       </aside>
 
       <main>
         <header class="topbar">
-          <button class="mobile-menu" aria-label="Open menu">☰</button>
+          <button class="mobile-menu" aria-label="Open menu">Menu</button>
           <div class="business-switcher">
             <span class="avatar">SK</span>
-            <span><strong>Savita Kirana Store</strong><small>Madhopur, Bihar · Grocery retail</small></span>
+            <span><strong>Savita Kirana Store</strong><small>Madhopur, Bihar / Grocery retail</small></span>
           </div>
           <div class="top-actions">
-            <button class="language-toggle" id="languageToggle">हिंदी</button>
-            <button class="icon-button" aria-label="Notifications">●</button>
-            <span class="data-score"><b>91%</b><small>data quality</small></span>
+            <button class="language-toggle" id="languageToggle">Hindi</button>
+            <button class="icon-button" aria-label="Notifications">1</button>
+            <span class="data-score"><b id="qualityScore">--</b><small>data quality</small></span>
           </div>
         </header>
 
         <section class="page active" id="overview">
           <div class="page-heading">
-            <div><span class="eyebrow">MONDAY · 13 JULY 2026</span><h1>Namaste, Savita. Your next 13 weeks are in view.</h1><p>One urgent timing risk needs attention before the festival restock.</p></div>
-            <button class="primary-button" data-jump="scenario">Test an action <span>→</span></button>
+            <div><span class="eyebrow">13 JULY 2026 / HUMAN REVIEW REQUIRED</span><h1>Cash-risk early warning for the next 13 weeks.</h1><p>Forecasts are auditable, consent-bound, and designed to trigger coaching rather than automated credit decisions.</p></div>
+            <button class="primary-button" data-jump="scenario">Test an action <span>></span></button>
           </div>
 
           <div class="metric-grid">
-            <article class="metric-card"><span>Current cash</span><strong id="currentCash">₹42,500</strong><small class="positive">↑ ₹6,240 this week</small></article>
-            <article class="metric-card"><span>Lowest expected cash</span><strong id="lowestCash">—</strong><small id="lowestCashWeek">Calculating</small></article>
-            <article class="metric-card"><span>Cash safety buffer</span><strong>₹10,000</strong><small>Set with Savita</small></article>
-            <article class="metric-card attention"><span>Open risk flags</span><strong id="riskMetric">—</strong><small id="criticalMetric">Forecast-linked</small></article>
+            <article class="metric-card"><span>Current cash</span><strong id="currentCash">--</strong><small class="positive">Session baseline</small></article>
+            <article class="metric-card"><span>Lowest expected cash</span><strong id="lowestCash">--</strong><small id="lowestCashWeek">Calculating</small></article>
+            <article class="metric-card"><span>Cash safety buffer</span><strong>Rs 10,000</strong><small>Set with Savita</small></article>
+            <article class="metric-card attention"><span>Open risk flags</span><strong id="riskMetric">--</strong><small id="criticalMetric">Forecast-linked</small></article>
           </div>
 
           <div class="dashboard-grid">
             <article class="panel forecast-panel">
               <div class="panel-heading">
                 <div><span class="eyebrow">13-WEEK CASH RANGE</span><h2>Expected balance and uncertainty</h2></div>
-                <div class="legend"><span class="legend-dot p50"></span>P50 expected <span class="legend-band"></span>P10–P90</div>
+                <div class="legend"><span class="legend-dot p50"></span>P50 expected <span class="legend-band"></span>P10-P90</div>
               </div>
               <div class="chart-wrap"><svg id="overviewChart" role="img" aria-label="13-week cash balance forecast"></svg></div>
-              <div class="chart-note"><span>!</span><p><strong>Week 4:</strong> supplier payment and EMI occur before the delayed ₹28,000 receivable.</p><button data-jump="risks">View evidence</button></div>
+              <div class="chart-note"><span>!</span><p><strong>Week 4:</strong> supplier payment and EMI occur before the delayed Rs 28,000 receivable.</p><button data-jump="risks">View evidence</button></div>
             </article>
 
             <article class="panel alert-panel">
               <div class="panel-heading"><div><span class="eyebrow">EARLY WARNING</span><h2>Act before Week 4</h2></div><span class="severity critical">Critical</span></div>
               <div class="alert-date"><b>03</b><span>AUG<br />2026</span></div>
               <p class="alert-copy">Expected cash may fall below the safety buffer when two obligations collide.</p>
-              <div class="evidence-row"><span>Festival inventory</span><b>−₹34,000</b></div>
-              <div class="evidence-row"><span>Working-capital EMI</span><b>−₹12,500</b></div>
-              <div class="evidence-row delayed"><span>Canteen receivable</span><b>+₹28,000 · late</b></div>
+              <div class="evidence-row"><span>Festival inventory</span><b>-Rs 34,000</b></div>
+              <div class="evidence-row"><span>Working-capital EMI</span><b>-Rs 12,500</b></div>
+              <div class="evidence-row delayed"><span>Canteen receivable</span><b>+Rs 28,000 / late</b></div>
               <div class="confidence"><span>Confidence</span><div><i style="width:86%"></i></div><b>86%</b></div>
               <button class="secondary-button full" data-jump="scenario">Simulate corrective plan</button>
             </article>
           </div>
 
           <div class="micro-grid">
-            <article class="micro-card"><span class="micro-icon">▤</span><div><strong>186 records reconciled</strong><small>Cash, bank and UPI-like demo entries</small></div><button data-jump="ledger">Open</button></article>
-            <article class="micro-card"><span class="micro-icon">◎</span><div><strong>Human review required</strong><small>No automated credit decision</small></div><button data-jump="partner">Policy</button></article>
-            <article class="micro-card"><span class="micro-icon">अ</span><div><strong>Voice-ready workflow</strong><small>Hindi demo labels enabled</small></div><button id="voiceEntry">Try entry</button></article>
+            <article class="micro-card"><span class="micro-icon">CSV</span><div><strong>Validated ledger ingestion</strong><small>Required headers, duplicate checks, invalid-row blocking</small></div><button data-jump="ledger">Open</button></article>
+            <article class="micro-card"><span class="micro-icon">HR</span><div><strong>Human review boundary</strong><small>No automated approval, pricing, rejection, or recovery</small></div><button data-jump="partner">Policy</button></article>
+            <article class="micro-card"><span class="micro-icon">AU</span><div><strong>Local audit trail</strong><small>Consent, uploads, scenarios, and exports recorded</small></div><button data-jump="partner">Review</button></article>
           </div>
         </section>
 
         <section class="page" id="ledger">
-          <div class="page-heading"><div><span class="eyebrow">CANONICAL LEDGER</span><h1>Records Savita can inspect and correct</h1><p>The demo CSV is synthetic. Uploaded records remain inside this browser tab.</p></div><label class="primary-button file-button">Upload CSV<input id="csvUpload" type="file" accept=".csv,text/csv" /></label></div>
-          <div class="data-quality-banner"><div><b>91%</b><span>Data completeness</span></div><p>26 weeks covered · Cash entries present · 4 transactions need category confirmation</p><button>Review 4 records</button></div>
-          <article class="panel table-panel"><div class="panel-heading"><div><span class="eyebrow">LATEST ACTIVITY</span><h2>Normalized transactions</h2></div><span class="pill">Fictional data</span></div><div class="table-scroll"><table><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Mode</th><th class="right">Amount</th></tr></thead><tbody id="ledgerRows"></tbody></table></div></article>
+          <div class="page-heading"><div><span class="eyebrow">CANONICAL LEDGER</span><h1>Records Savita can inspect and correct</h1><p>Uploaded records stay in this browser tab. Invalid CSVs are rejected before forecasting.</p></div><label class="primary-button file-button">Upload CSV<input id="csvUpload" type="file" accept=".csv,text/csv" /></label></div>
+          <div class="data-quality-banner"><div><b id="qualityBannerScore">--</b><span>Data quality</span></div><p id="qualityBannerCopy">Loading ledger diagnostics</p><button data-jump="forecast">Open diagnostics</button></div>
+          <article class="panel table-panel"><div class="panel-heading"><div><span class="eyebrow">LATEST ACTIVITY</span><h2>Normalized transactions</h2></div><span class="pill">Validated data</span></div><div class="table-scroll"><table><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Mode</th><th class="right">Amount</th></tr></thead><tbody id="ledgerRows"></tbody></table></div></article>
         </section>
 
         <section class="page" id="forecast">
-          <div class="page-heading"><div><span class="eyebrow">UNCERTAINTY-AWARE FORECAST</span><h1>A range, not a false promise</h1><p>P10 and P90 show plausible downside and upside paths around the expected balance.</p></div><span class="model-badge">Prototype model · backtest-ready</span></div>
-          <article class="panel large-chart"><div class="panel-heading"><div><h2>Cash position · next 13 weeks</h2><p id="forecastNarrative">Loading forecast…</p></div><div class="legend"><span class="legend-dot p50"></span>P50 <span class="legend-dot p10"></span>P10 <span class="legend-dot p90"></span>P90</div></div><div class="chart-wrap tall"><svg id="forecastChart" role="img" aria-label="Detailed cash forecast"></svg></div></article>
+          <div class="page-heading"><div><span class="eyebrow">UNCERTAINTY-AWARE FORECAST</span><h1>A range, not a false promise</h1><p>P10 and P90 show plausible downside and upside paths around the expected balance.</p></div><span class="model-badge">Auditable MVP model</span></div>
+          <article class="panel large-chart"><div class="panel-heading"><div><h2>Cash position / next 13 weeks</h2><p id="forecastNarrative">Loading forecast...</p></div><div class="legend"><span class="legend-dot p50"></span>P50 <span class="legend-dot p10"></span>P10 <span class="legend-dot p90"></span>P90</div></div><div class="chart-wrap tall"><svg id="forecastChart" role="img" aria-label="Detailed cash forecast"></svg></div></article>
           <div class="diagnostic-grid" id="diagnostics"></div>
         </section>
 
         <section class="page" id="risks">
-          <div class="page-heading"><div><span class="eyebrow">EXPLAINABLE RISK FLAGS</span><h1>Every alert answers “why?” and “what next?”</h1><p>Flags prioritize support; they never approve, reject, price, or recover a loan.</p></div><select id="riskFilter"><option>All severities</option><option>Critical</option><option>High</option><option>Medium</option></select></div>
+          <div class="page-heading"><div><span class="eyebrow">EXPLAINABLE RISK FLAGS</span><h1>Every alert answers why and what next</h1><p>Flags prioritize support; they never approve, reject, price, or recover a loan.</p></div><select id="riskFilter"><option>All severities</option><option>Critical</option><option>High</option><option>Medium</option><option>Data</option></select></div>
           <div class="risk-list" id="riskList"></div>
         </section>
 
@@ -114,24 +112,28 @@
               <div class="control-group"><div><label for="delaySlider">Receivable delay</label><output id="delayOutput">3 weeks</output></div><input id="delaySlider" type="range" min="0" max="6" value="3" /><small>Move collection closer to its promised Week 3 date.</small></div>
               <div class="control-group"><div><label for="salesSlider">Weekly sales change</label><output id="salesOutput">0%</output></div><input id="salesSlider" type="range" min="-25" max="20" value="0" /><small>Stress-test a slowdown or an improvement.</small></div>
               <div class="control-group"><div><label for="expenseSlider">Discretionary expense change</label><output id="expenseOutput">0%</output></div><input id="expenseSlider" type="range" min="-15" max="20" value="0" /><small>Model a temporary purchase adjustment.</small></div>
-              <div class="control-group"><div><label for="emergencySlider">Unexpected Week 2 expense</label><output id="emergencyOutput">₹0</output></div><input id="emergencySlider" type="range" min="0" max="30000" step="2500" value="0" /><small>Add a repair or family emergency.</small></div>
+              <div class="control-group"><div><label for="emergencySlider">Unexpected Week 2 expense</label><output id="emergencyOutput">Rs 0</output></div><input id="emergencySlider" type="range" min="0" max="30000" step="2500" value="0" /><small>Add a repair or family emergency.</small></div>
               <button class="primary-button full" id="applyScenario">Apply scenario</button>
-              <button class="recommended-plan" id="recommendedPlan"><span>★ Recommended demo plan</span><b>Collect on time + cut expenses 8%</b></button>
+              <button class="recommended-plan" id="recommendedPlan"><span>Recommended demo plan</span><b>Collect on time + cut expenses 8%</b></button>
             </article>
-            <article class="panel scenario-result"><div class="panel-heading"><div><span class="eyebrow">BASELINE VS REVISED</span><h2>Cash impact</h2></div><span class="live-dot">● live</span></div><div class="chart-wrap scenario-chart"><svg id="scenarioChart" role="img" aria-label="Scenario comparison chart"></svg></div><div class="comparison-strip"><div><span>Minimum expected cash</span><b id="scenarioMinimum">—</b></div><div><span>Improvement</span><b class="positive" id="scenarioImprovement">—</b></div><div><span>Open critical flags</span><b id="scenarioFlags">—</b></div></div><div class="action-card"><span>Suggested next action</span><p id="scenarioAction">Choose a scenario to see the safest practical next step.</p></div></article>
+            <article class="panel scenario-result"><div class="panel-heading"><div><span class="eyebrow">BASELINE VS REVISED</span><h2>Cash impact</h2></div><span class="live-dot">live</span></div><div class="chart-wrap scenario-chart"><svg id="scenarioChart" role="img" aria-label="Scenario comparison chart"></svg></div><div class="comparison-strip"><div><span>Minimum expected cash</span><b id="scenarioMinimum">--</b></div><div><span>Improvement</span><b class="positive" id="scenarioImprovement">--</b></div><div><span>Open critical flags</span><b id="scenarioFlags">--</b></div></div><div class="action-card"><span>Suggested next action</span><p id="scenarioAction">Choose a scenario to see the safest practical next step.</p></div></article>
           </div>
         </section>
 
         <section class="page" id="partner">
-          <div class="page-heading"><div><span class="eyebrow">AUTHORIZED PARTNER VIEW</span><h1>Prioritize coaching—not rejection</h1><p>Portfolio cases are ordered by urgency, evidence quality, and available lead time.</p></div><span class="human-badge">◎ Human decision required</span></div>
+          <div class="page-heading"><div><span class="eyebrow">AUTHORIZED PARTNER VIEW</span><h1>Prioritize coaching, not rejection</h1><p>Portfolio cases are ordered by urgency, evidence quality, and available lead time.</p></div><span class="human-badge">Human decision required</span></div>
           <div class="partner-metrics"><article><span>Cases monitored</span><b>128</b></article><article><span>Needs contact this week</span><b>9</b></article><article><span>Median warning lead time</span><b>21 days</b></article><article><span>Data consent active</span><b>121</b></article></div>
-          <article class="panel table-panel"><div class="panel-heading"><div><h2>Priority support queue</h2><p>Illustrative synthetic portfolio</p></div><button class="ghost-button">Export case notes</button></div><div class="table-scroll"><table><thead><tr><th>Enterprise</th><th>Primary signal</th><th>Expected event</th><th>Confidence</th><th>Suggested support</th><th>Status</th></tr></thead><tbody><tr class="selected-row"><td><b>Savita Kirana Store</b><small>Madhopur · Grocery</small></td><td><span class="severity critical">Critical</span> Buffer breach</td><td>03 Aug · 21 days</td><td>86%</td><td>Receivable follow-up</td><td><button class="table-action">Open case</button></td></tr><tr><td><b>Raju Repair Works</b><small>Gaya · Services</small></td><td><span class="severity high">High</span> Customer concentration</td><td>11 Aug · 29 days</td><td>79%</td><td>Payment-plan review</td><td><button class="table-action">Assign</button></td></tr><tr><td><b>Meena Dairy Unit</b><small>Nalanda · Dairy</small></td><td><span class="severity medium">Medium</span> Feed-cost spike</td><td>17 Aug · 35 days</td><td>74%</td><td>Expense coaching</td><td><button class="table-action">Assign</button></td></tr></tbody></table></div></article>
-          <div class="guardrail"><span>Shield</span><p><b>Decision boundary:</b> This screen cannot approve or reject credit, alter pricing, or trigger recovery. An authorized person must review context and record any action.</p></div>
+          <article class="panel table-panel"><div class="panel-heading"><div><h2>Priority support queue</h2><p>Illustrative production-MVP portfolio</p></div><button class="ghost-button" id="exportCaseNotes">Export case notes</button></div><div class="table-scroll"><table><thead><tr><th>Enterprise</th><th>Primary signal</th><th>Expected event</th><th>Confidence</th><th>Suggested support</th><th>Status</th></tr></thead><tbody><tr class="selected-row"><td><b>Savita Kirana Store</b><small>Madhopur / Grocery</small></td><td><span class="severity critical">Critical</span> Buffer breach</td><td>03 Aug / 21 days</td><td>86%</td><td>Receivable follow-up</td><td><button class="table-action">Open case</button></td></tr><tr><td><b>Raju Repair Works</b><small>Gaya / Services</small></td><td><span class="severity high">High</span> Customer concentration</td><td>11 Aug / 29 days</td><td>79%</td><td>Payment-plan review</td><td><button class="table-action">Assign</button></td></tr><tr><td><b>Meena Dairy Unit</b><small>Nalanda / Dairy</small></td><td><span class="severity medium">Medium</span> Feed-cost spike</td><td>17 Aug / 35 days</td><td>74%</td><td>Expense coaching</td><td><button class="table-action">Assign</button></td></tr></tbody></table></div></article>
+          <div class="ops-grid">
+            <article class="panel"><div class="panel-heading"><div><span class="eyebrow">FIELD NOTE</span><h2>Human review record</h2></div></div><textarea id="caseNote" maxlength="1200" placeholder="Record field-officer context, customer confirmation, and agreed follow-up."></textarea></article>
+            <article class="panel"><div class="panel-heading"><div><span class="eyebrow">AUDIT LOG</span><h2>Session activity</h2></div></div><ul class="audit-log" id="auditLog"></ul></article>
+          </div>
+          <div class="guardrail"><span>Boundary</span><p><b>Decision boundary:</b> This screen cannot approve or reject credit, alter pricing, or trigger recovery. An authorized person must review context and record any action.</p></div>
         </section>
       </main>
     </div>
 
-    <dialog id="consentDialog"><button class="dialog-close" aria-label="Close">×</button><span class="dialog-icon">✓</span><h2>Consent receipt</h2><p>Savita consented to use the selected demo records for cash-flow guidance and scenario planning.</p><dl><div><dt>Data</dt><dd>Uploaded ledger only</dd></div><div><dt>Purpose</dt><dd>Forecast and support alerts</dd></div><div><dt>Sharing</dt><dd>Authorized field officer</dd></div><div><dt>Retention</dt><dd>Demo session only</dd></div></dl><button class="secondary-button full dialog-close">Done</button></dialog>
+    <dialog id="consentDialog"><button class="dialog-close" aria-label="Close">x</button><span class="dialog-icon">OK</span><h2>Consent receipt</h2><p>Savita consented to use selected records for cash-flow guidance, scenario planning, and field-officer support.</p><dl><div><dt>Data</dt><dd>Uploaded ledger only</dd></div><div><dt>Purpose</dt><dd>Forecast and support alerts</dd></div><div><dt>Sharing</dt><dd>Authorized field officer</dd></div><div><dt>Retention</dt><dd>Local browser session</dd></div></dl><button class="secondary-button full dialog-close">Done</button></dialog>
     <div class="toast" id="toast" role="status"></div>
     <script type="module" src="app.js"></script>
   </body>

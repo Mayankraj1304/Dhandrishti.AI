@@ -1,4 +1,6 @@
 const DAY = 24 * 60 * 60 * 1000;
+const REQUIRED_HEADERS = ["transaction_id", "date", "counterparty", "category", "mode", "direction", "amount"];
+const VALID_DIRECTIONS = new Set(["in", "out"]);
 
 export const DEFAULT_PROFILE = {
   businessName: "Savita Kirana Store",
@@ -16,18 +18,60 @@ export const DEFAULT_PROFILE = {
 };
 
 export function parseCsv(text) {
-  const rows = text.trim().split(/\r?\n/).filter(Boolean);
+  const rows = parseCsvRows(text);
   if (rows.length < 2) return [];
-  const headers = rows[0].split(",").map((item) => item.trim());
-  return rows.slice(1).map((row) => {
-    const values = row.split(",").map((item) => item.trim());
+  const headers = rows[0].map((item) => item.trim());
+  const missing = REQUIRED_HEADERS.filter((header) => !headers.includes(header));
+  if (missing.length) throw new Error(`CSV is missing required column(s): ${missing.join(", ")}.`);
+
+  const seenIds = new Set();
+  return rows.slice(1).map((values, rowIndex) => {
     const record = Object.fromEntries(headers.map((header, index) => [header, values[index] ?? ""]));
-    return {
-      ...record,
-      amount: Number(record.amount || 0),
-      date: new Date(`${record.date}T00:00:00Z`)
-    };
-  }).filter((row) => Number.isFinite(row.amount) && !Number.isNaN(row.date.getTime()));
+    const amount = Number(record.amount || 0);
+    const date = new Date(`${record.date}T00:00:00Z`);
+    const direction = String(record.direction || "").toLowerCase();
+    if (!record.transaction_id) throw new Error(`Row ${rowIndex + 2} is missing transaction_id.`);
+    if (seenIds.has(record.transaction_id)) throw new Error(`Duplicate transaction_id found: ${record.transaction_id}.`);
+    if (!VALID_DIRECTIONS.has(direction)) throw new Error(`Row ${rowIndex + 2} has invalid direction "${record.direction}". Use "in" or "out".`);
+    if (!Number.isFinite(amount) || amount <= 0) throw new Error(`Row ${rowIndex + 2} has an invalid amount.`);
+    if (Number.isNaN(date.getTime())) throw new Error(`Row ${rowIndex + 2} has an invalid date.`);
+    seenIds.add(record.transaction_id);
+    return Object.freeze({ ...record, direction, amount, date });
+  }).sort((a, b) => a.date - b.date);
+}
+
+function parseCsvRows(text) {
+  const rows = [];
+  let row = [];
+  let cell = "";
+  let quoted = false;
+  const input = String(text || "").replace(/^\uFEFF/, "");
+
+  for (let index = 0; index < input.length; index += 1) {
+    const char = input[index];
+    const next = input[index + 1];
+    if (char === '"' && quoted && next === '"') {
+      cell += '"';
+      index += 1;
+    } else if (char === '"') {
+      quoted = !quoted;
+    } else if (char === "," && !quoted) {
+      row.push(cell.trim());
+      cell = "";
+    } else if ((char === "\n" || char === "\r") && !quoted) {
+      if (char === "\r" && next === "\n") index += 1;
+      row.push(cell.trim());
+      if (row.some(Boolean)) rows.push(row);
+      row = [];
+      cell = "";
+    } else {
+      cell += char;
+    }
+  }
+  row.push(cell.trim());
+  if (row.some(Boolean)) rows.push(row);
+  if (quoted) throw new Error("CSV has an unclosed quoted value.");
+  return rows;
 }
 
 function startOfWeek(date) {
@@ -74,16 +118,36 @@ function linearSlope(values) {
   return denominator ? numerator / denominator : 0;
 }
 
-export function createForecast({
-  transactions,
-  profile = DEFAULT_PROFILE,
-  horizon = 13,
-  scenario = {}
-}) {
+export function assessDataQuality(transactions) {
+  const weekly = aggregateWeekly(transactions);
+  const categories = new Set(transactions.map((tx) => tx.category).filter(Boolean));
+  const modes = new Set(transactions.map((tx) => tx.mode).filter(Boolean));
+  const unknownRows = transactions.filter((tx) => /unknown|uncategor/i.test(`${tx.category} ${tx.mode}`)).length;
+  const duplicateCounterpartyShare = Math.max(...Object.values(transactions.reduce((acc, tx) => {
+    acc[tx.counterparty] = (acc[tx.counterparty] || 0) + 1;
+    return acc;
+  }, {})).map((count) => count / transactions.length), 0);
+  const coverageScore = Math.min(1, weekly.length / 26);
+  const diversityScore = Math.min(1, (categories.size + modes.size) / 9);
+  const issuePenalty = Math.min(0.25, unknownRows / Math.max(1, transactions.length));
+  const concentrationPenalty = duplicateCounterpartyShare > 0.45 ? 0.1 : 0;
+  return {
+    score: Math.max(0.35, Math.min(0.99, coverageScore * 0.45 + diversityScore * 0.35 + 0.2 - issuePenalty - concentrationPenalty)),
+    weeksObserved: weekly.length,
+    recordsObserved: transactions.length,
+    categoriesObserved: categories.size,
+    modesObserved: modes.size,
+    issueCount: unknownRows
+  };
+}
+
+export function createForecast({ transactions, profile = DEFAULT_PROFILE, horizon = 13, scenario = {} }) {
   const weekly = aggregateWeekly(transactions);
   const recent = weekly.slice(-12);
   if (recent.length < 6) throw new Error("At least six weeks of transactions are required.");
+  if (horizon < 4 || horizon > 26) throw new Error("Forecast horizon must be between 4 and 26 weeks.");
 
+  const quality = assessDataQuality(transactions);
   const baseInflow = mean(recent.map((week) => week.inflow));
   const baseOutflow = mean(recent.map((week) => week.outflow));
   const inflowSlope = linearSlope(recent.map((week) => week.inflow));
@@ -108,10 +172,9 @@ export function createForecast({
     const expectedOutflow = Math.max(0, baseOutflow * expenseFactor);
     const weekEvents = events.filter((event) => event.week === week);
     const scheduledIn = weekEvents.filter((event) => event.direction === "in").reduce((sum, event) => sum + event.amount, 0);
-    const scheduledOut = weekEvents.filter((event) => event.direction === "out").reduce((sum, event) => sum + event.amount, 0)
-      + (week === 2 ? emergencyExpense : 0);
+    const scheduledOut = weekEvents.filter((event) => event.direction === "out").reduce((sum, event) => sum + event.amount, 0) + (week === 2 ? emergencyExpense : 0);
     p50 += expectedInflow + scheduledIn - expectedOutflow - scheduledOut;
-    const uncertainty = 1.2816 * residualSigma * Math.sqrt(week);
+    const uncertainty = 1.2816 * residualSigma * Math.sqrt(week) * (1.12 - quality.score * 0.18);
     points.push({
       week,
       date: weekDate,
@@ -124,17 +187,20 @@ export function createForecast({
     });
   }
 
-  const flags = createRiskFlags({ points, profile, scenario: { ...scenario, receivableDelayWeeks: delay }, weekly });
+  const flags = createRiskFlags({ points, profile: { ...profile, dataCompleteness: quality.score }, scenario: { ...scenario, receivableDelayWeeks: delay }, weekly });
   return {
     points,
     flags,
     diagnostics: {
+      ...quality,
       weeksObserved: weekly.length,
       baseInflow,
       baseOutflow,
       residualSigma,
-      dataCompleteness: profile.dataCompleteness,
-      model: "Seasonal trend + calibrated cash-range prototype"
+      dataCompleteness: quality.score,
+      model: "Seasonal trend + uncertainty bands",
+      modelVersion: "mvp-2026.08",
+      generatedAt: new Date().toISOString()
     }
   };
 }
@@ -142,8 +208,7 @@ export function createForecast({
 export function createRiskFlags({ points, profile, scenario, weekly }) {
   const flags = [];
   const minPoint = points.reduce((lowest, point) => point.p50 < lowest.p50 ? point : lowest, points[0]);
-  const collision = points.find((point) => point.scheduledEvents.some((event) => event.kind === "emi")
-    && point.scheduledEvents.some((event) => event.kind === "supplier"));
+  const collision = points.find((point) => point.scheduledEvents.some((event) => event.kind === "emi") && point.scheduledEvents.some((event) => event.kind === "supplier"));
 
   if (minPoint.p50 < profile.cashBuffer) {
     flags.push({
@@ -152,7 +217,7 @@ export function createRiskFlags({ points, profile, scenario, weekly }) {
       title: `Cash buffer may be breached in Week ${minPoint.week}`,
       timing: minPoint.date,
       confidence: 0.86,
-      evidence: [`P50 cash balance reaches ₹${Math.round(minPoint.p50).toLocaleString("en-IN")}.`, `Configured safety buffer is ₹${profile.cashBuffer.toLocaleString("en-IN")}.`],
+      evidence: [`P50 cash balance reaches Rs ${Math.round(minPoint.p50).toLocaleString("en-IN")}.`, `Configured safety buffer is Rs ${profile.cashBuffer.toLocaleString("en-IN")}.`],
       action: "Collect the canteen receivable before the festival inventory payment, or split the supplier payment.",
       owner: "Entrepreneur + field officer"
     });
@@ -166,7 +231,7 @@ export function createRiskFlags({ points, profile, scenario, weekly }) {
       title: `EMI and supplier payment collide in Week ${collision.week}`,
       timing: collision.date,
       confidence: 0.98,
-      evidence: outEvents.map((event) => `${event.label}: ₹${event.amount.toLocaleString("en-IN")}`),
+      evidence: outEvents.map((event) => `${event.label}: Rs ${event.amount.toLocaleString("en-IN")}`),
       action: "Confirm the EMI date and negotiate a two-part supplier settlement before the due week.",
       owner: "Field officer"
     });
@@ -179,7 +244,7 @@ export function createRiskFlags({ points, profile, scenario, weekly }) {
       title: `Large receivable is assumed ${scenario.receivableDelayWeeks} weeks late`,
       timing: points[Math.min(points.length - 1, 2 + Number(scenario.receivableDelayWeeks))].date,
       confidence: 0.78,
-      evidence: ["School canteen invoice: ₹28,000.", "Expected receipt shifted beyond the planned Week 3 date."],
+      evidence: ["School canteen invoice: Rs 28,000.", "Expected receipt shifted beyond the planned Week 3 date."],
       action: "Send a reminder today and request a firm payment date or partial settlement.",
       owner: "Entrepreneur"
     });
@@ -196,7 +261,7 @@ export function createRiskFlags({ points, profile, scenario, weekly }) {
       title: "Recent weekly inflow is below its seasonal baseline",
       timing: points[0].date,
       confidence: 0.72,
-      evidence: [`Latest four-week average: ₹${Math.round(recentRevenue).toLocaleString("en-IN")}.`, `Previous four-week average: ₹${Math.round(priorRevenue).toLocaleString("en-IN")}.`],
+      evidence: [`Latest four-week average: Rs ${Math.round(recentRevenue).toLocaleString("en-IN")}.`, `Previous four-week average: Rs ${Math.round(priorRevenue).toLocaleString("en-IN")}.`],
       action: "Review the sales mix and avoid adding non-essential inventory until inflows recover.",
       owner: "Entrepreneur"
     });

@@ -234,3 +234,22 @@ dialog dt { color: var(--muted); }
   .metric-grid, .micro-grid, .diagnostic-grid, .partner-metrics, .comparison-strip { grid-template-columns: 1fr; }
   .comparison-strip div + div { border-left: 0; border-top: 1px solid var(--line); }
 }
+
+.severity.data { color: #34558c; background: #e7efff; }
+.consent-revoked .primary-button,
+.consent-revoked .recommended-plan,
+.consent-revoked .file-button,
+.consent-revoked #exportCaseNotes { opacity: .55; }
+.trust-card #consentToggle { margin-left: 8px; }
+.ops-grid { margin-top: 16px; display: grid; grid-template-columns: minmax(320px, .9fr) 1fr; gap: 16px; }
+textarea { width: 100%; min-height: 160px; margin-top: 14px; padding: 13px 14px; resize: vertical; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: #fff; line-height: 1.5; }
+.audit-log { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+.audit-log li { padding: 10px 0; border-top: 1px solid var(--line); }
+.audit-log b, .audit-log span, .audit-log small { display: block; }
+.audit-log b { font-size: 11px; }
+.audit-log span { margin-top: 2px; color: var(--forest-2); font-size: 9px; font-weight: 700; }
+.audit-log small { margin-top: 4px; color: var(--muted); font-size: 10px; line-height: 1.4; }
+.diagnostic-grid { grid-template-columns: repeat(6, 1fr); }
+@media (max-width: 1180px) { .diagnostic-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .ops-grid { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .diagnostic-grid { grid-template-columns: 1fr; } }

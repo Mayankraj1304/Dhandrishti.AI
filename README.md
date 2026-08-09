@@ -2,36 +2,33 @@
 
 > Predict the cash crunch before it becomes a credit crisis.
 
-DhanDrishti AI is a consent-first, multilingual cash-flow copilot for rural
-micro-enterprises. It turns fragmented transactions into a 13-week cash-range
-forecast, evidence-backed risk flags, and practical corrective actions.
+DhanDrishti AI is a consent-first cash-flow copilot for rural micro-enterprises. It turns fragmented transactions into a 13-week cash-range forecast, evidence-backed risk flags, and practical corrective actions.
 
-This repository contains the runnable hackathon prototype. It uses a synthetic
-kirana-store dataset and makes no claim of production bank, UPI, Account
-Aggregator, or BHASHINI connectivity.
+This repository now contains a production-level MVP: a runnable, offline-safe browser app with validated CSV ingestion, auditable forecasts, local consent state, scenario comparison, field-officer notes, and exportable case-review payloads. It still uses a synthetic kirana-store dataset and does not claim production bank, UPI, Account Aggregator, or BHASHINI connectivity.
 
-## Three-minute demo
+## What the MVP demonstrates
 
-[Watch the verified 3:00 demo video on Google Drive](https://drive.google.com/file/d/12aS4BAr8SMr4ulDiY9Bg1506W4Q6tlPW/view?usp=drivesdk)
-
-## What the prototype demonstrates
-
-- CSV transaction upload and a preloaded synthetic ledger
+- CSV transaction upload with required-header, duplicate-ID, date, direction, and amount validation
+- Preloaded synthetic ledger for Savita Kirana Store
 - 13-week P10/P50/P90 cash-balance forecast
-- Risk flags with severity, timing, evidence, confidence, and action
-- A scenario lab for payment delays, sales shocks, and expense changes
-- Entrepreneur and portfolio-support views
-- English/Hindi interface labels
-- Consent, data-quality, and human-review guardrails
+- Computed data-quality diagnostics shown with every forecast
+- Risk flags with severity, timing, evidence, confidence, owner, and recommended action
+- Scenario lab for payment delays, sales shocks, expense changes, and emergency expenses
+- Local consent revoke/restore control that locks forecasting and export actions
+- Local audit log for demo ledger load, uploads, scenarios, consent changes, and exports
+- Field-officer note capture and JSON case-note export
+- Entrepreneur and authorized-partner views
+- English/Hindi-label toggle for the primary navigation
+- Human-review and decision-boundary guardrails
 
 ## Run locally
 
-Requirements: Python 3 and a modern browser. No API key is required.
+Requirements: Python 3, Node.js 20+, and a modern browser. No API key is required.
 
 ```bash
-python3 scripts/generate_synthetic_data.py
-npm test
-npm run dev
+python scripts/generate_synthetic_data.py
+npm.cmd test
+npm.cmd run dev
 ```
 
 Open <http://localhost:4173>.
@@ -39,63 +36,57 @@ Open <http://localhost:4173>.
 You can also run the server without npm:
 
 ```bash
-python3 -m http.server 4173
+python -m http.server 4173
 ```
 
-## Judge demo path
+## Demo path
 
-1. Open the preloaded profile for **Savita Kirana Store**.
-2. Review consent and the normalized transaction ledger.
-3. Inspect the 13-week uncertainty forecast.
-4. Open the critical Week 4 liquidity flag and its supporting evidence.
-5. In Scenario Lab, move the receivable delay from 3 weeks to 0 and reduce
-   discretionary expenses by 8%.
+1. Open the preloaded profile for Savita Kirana Store.
+2. Review consent status and the normalized transaction ledger.
+3. Inspect the 13-week uncertainty forecast and diagnostics.
+4. Open the Week 4 liquidity/payment-collision flags and their supporting evidence.
+5. In Scenario Lab, move the receivable delay from 3 weeks to 0 and reduce discretionary expenses by 8%.
 6. Apply the scenario and compare the revised minimum cash balance.
+7. Add a short field-officer note in Partner View and export the case note JSON.
+8. Revoke consent and confirm forecasting/export actions are blocked until consent is restored.
 
 ## How it works
 
 ```text
-Consent -> Input records -> Canonical ledger -> Weekly features
+Consent -> Validated CSV -> Canonical ledger -> Weekly features
         -> Forecast ranges -> Risk rules -> Evidence and actions
-        -> Human review -> Outcome feedback
+        -> Human review note -> Case export -> Audit log
 ```
 
-The prototype uses a deterministic seasonal/trend forecast so it is fast,
-transparent, and testable in a browser. The production plan replaces or
-ensembles it with quantile LightGBM/CatBoost models, rolling backtests, and
-conformal calibration. Language models may rephrase verified explanations but
-must never alter numbers, severity, or eligibility decisions.
+The MVP uses a deterministic seasonal/trend forecast so it is fast, transparent, and testable in a browser. The production backend path would replace or ensemble it with quantile LightGBM/CatBoost models, rolling backtests, conformal calibration, authenticated users, encrypted storage, consent revocation APIs, and regulated data-access partners.
+
+Language models may rephrase verified explanations, but must never alter numbers, severity, eligibility decisions, pricing, or recovery actions.
 
 ## Repository map
 
-- `index.html`, `styles.css`, `app.js` — dependency-light interactive UI
-- `src/forecast.mjs` — ledger aggregation, forecast, scenarios, risk flags
-- `data/demo_transactions.csv` — generated fictional transactions
-- `scripts/generate_synthetic_data.py` — deterministic data generator
-- `scripts/build_demo_video.py` — exactly three-minute narrated video builder
-- `tests/forecast.test.mjs` — model and guardrail tests
-- `docs/architecture.md` — prototype and production architecture
-- `docs/model-card.md` — intended use, limits, and evaluation plan
-- `docs/demo-script.md` — three-minute narration and click path
+- `index.html`, `styles.css`, `app.js` - dependency-light interactive UI
+- `src/forecast.mjs` - CSV validation, ledger aggregation, forecast, scenarios, risk flags, data quality
+- `data/demo_transactions.csv` - generated fictional transactions
+- `scripts/generate_synthetic_data.py` - deterministic data generator
+- `scripts/build_demo_video.py` - narrated video builder
+- `tests/forecast.test.mjs` - model, scenario, validation, and guardrail tests
+- `docs/architecture.md` - prototype and production architecture
+- `docs/model-card.md` - intended use, limits, and evaluation plan
+- `docs/demo-script.md` - three-minute narration and click path
 
 ## Responsible-use boundary
 
-DhanDrishti is an early-warning and coaching system. It is not an autonomous
-credit approval, pricing, recovery, or fraud-enforcement system. Production
-financial-data access would occur only with explicit consent and through
-regulated partners. Synthetic names and figures in this repository are
-fictional and for demonstration only.
+DhanDrishti is an early-warning and coaching system. It is not an autonomous credit approval, pricing, recovery, or fraud-enforcement system. Production financial-data access would occur only with explicit consent and through regulated partners. Synthetic names and figures in this repository are fictional and for demonstration only.
 
-## Rebuild the demo video
+## Production gaps after this MVP
 
-With Pillow and FFmpeg installed:
-
-```bash
-python3 scripts/build_demo_video.py
-```
-
-The generated MP4 is intentionally excluded from Git because it belongs on the
-submission's video host rather than in source control.
+- Real authentication, authorization, and role-based access control
+- Server-side encrypted persistence and data-retention enforcement
+- Regulated Account Aggregator or partner ingestion
+- Real multilingual speech/OCR capture
+- Portfolio-scale monitoring, alert delivery, and escalation workflows
+- Backtested model evaluation on consented real-world data
+- Security review, privacy impact assessment, and compliance sign-off
 
 ## License
 
